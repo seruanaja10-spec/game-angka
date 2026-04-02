@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Game Tebak Angka</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #f2f2f2;
+      padding: 50px;
+    }
+    .box {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      width: 300px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    input {
+      padding: 10px;
+      width: 80%;
+      margin: 10px 0;
+    }
+    button {
+      padding: 10px 15px;
+      margin: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>🎮 Tebak Angka</h2>
+  <p>Tebak angka dari 1 - 100</p>
+
+  <input type="number" id="input" placeholder="Masukkan angka">
+  <br>
+  <button onclick="cek()">Tebak</button>
+  <button onclick="resetGame()">Reset</button>
+
+  <p id="hasil"></p>
+  <p id="sisa"></p>
+</div>
+
+<script>
+let angka = Math.floor(Math.random() * 100) + 1;
+let kesempatan = 5;
+
+document.getElementById("sisa").innerHTML = "Kesempatan: " + kesempatan;
+
+function cek() {
+  let tebak = document.getElementById("input").value;
+  let hasil = document.getElementById("hasil");
+
+  if (kesempatan <= 0) {
+    hasil.innerHTML = "❌ Game over! Angkanya: " + angka;
+    return;
+  }
+
+  if (tebak == angka) {
+    hasil.innerHTML = "🎉 Benar! Kamu menang!";
+  } else if (tebak > angka) {
+    hasil.innerHTML = "Terlalu besar!";
+  } else {
+    hasil.innerHTML = "Terlalu kecil!";
+  }
+
+  kesempatan--;
+  document.getElementById("sisa").innerHTML = "Kesempatan: " + kesempatan;
+
+  if (kesempatan == 0 && tebak != angka) {
+    hasil.innerHTML = "💀 Kamu kalah! Angkanya: " + angka;
+  }
+}
+
+function resetGame() {
+  angka = Math.floor(Math.random() * 100) + 1;
+  kesempatan = 5;
+  document.getElementById("hasil").innerHTML = "";
+  document.getElementById("input").value = "";
+  document.getElementById("sisa").innerHTML = "Kesempatan: " + kesempatan;
+}
+</script>
+
+</body>
+</html>
